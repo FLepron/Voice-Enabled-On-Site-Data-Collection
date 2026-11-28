@@ -1,0 +1,6 @@
+{
+  "name": "Devis Vocal",
+  "description": "Application Android hors-ligne de saisie vocale de devis de chantier en français (Vosk STT, RHVoice/TTS et calcul automatique des dimensions).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

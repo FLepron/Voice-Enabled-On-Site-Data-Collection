@@ -1,0 +1,83 @@
+package com.example
+
+import com.example.domain.nlu.FrenchDimensionInterpreter
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FrenchDimensionInterpreterTest {
+
+    @Test
+    fun `acceptance 1 - la piece a une hauteur de 2,5 metres`() {
+        val result = FrenchDimensionInterpreter.interpret("La pièce à une hauteur de 2,5 mètres")
+        assertTrue(result.understood)
+        assertEquals(2.5, result.hauteurMeters!!, 0.001)
+        assertNull(result.largeurMeters)
+        assertNull(result.longueurMeters)
+        assertTrue(result.confirmationSpeechFr.contains("hauteur", ignoreCase = true))
+    }
+
+    @Test
+    fun `acceptance 2 - hauteur de 2,5 metres`() {
+        val result = FrenchDimensionInterpreter.interpret("Hauteur de 2,5 mètres")
+        assertTrue(result.understood)
+        assertEquals(2.5, result.hauteurMeters!!, 0.001)
+        assertNull(result.largeurMeters)
+        assertNull(result.longueurMeters)
+    }
+
+    @Test
+    fun `acceptance 3 - hauteur 2,5 metres et longeur typo 4 metres`() {
+        val result = FrenchDimensionInterpreter.interpret("Hauteur de 2,5 mètres, Longeur 4 mètres")
+        assertTrue(result.understood)
+        assertEquals(2.5, result.hauteurMeters!!, 0.001)
+        assertEquals(4.0, result.longueurMeters!!, 0.001)
+        assertNull(result.largeurMeters)
+    }
+
+    @Test
+    fun `acceptance 4 - largeur 312 centi-metres converts to 3,12 meters`() {
+        val result = FrenchDimensionInterpreter.interpret("Largeur 312 centi-mètres")
+        assertTrue(result.understood)
+        assertEquals(3.12, result.largeurMeters!!, 0.001)
+        assertNull(result.hauteurMeters)
+        assertNull(result.longueurMeters)
+    }
+
+    @Test
+    fun `spoken french words from vosk offline model`() {
+        val result = FrenchDimensionInterpreter.interpret(
+            "la pièce a une hauteur de deux virgule cinq mètres et largeur trois cent douze centimètres"
+        )
+        assertTrue(result.understood)
+        assertEquals(2.5, result.hauteurMeters!!, 0.001)
+        assertEquals(3.12, result.largeurMeters!!, 0.001)
+    }
+
+    @Test
+    fun `compound french meter expression`() {
+        val result = FrenchDimensionInterpreter.interpret("longueur quatre mètres cinquante")
+        assertTrue(result.understood)
+        assertEquals(4.5, result.longueurMeters!!, 0.001)
+    }
+
+    @Test
+    fun `value before dimension keyword order`() {
+        val result = FrenchDimensionInterpreter.interpret("La pièce fait 4,2 mètres de longueur et 250 cm de hauteur")
+        assertTrue(result.understood)
+        assertEquals(4.2, result.longueurMeters!!, 0.001)
+        assertEquals(2.5, result.hauteurMeters!!, 0.001)
+    }
+
+    @Test
+    fun `unrecognized utterance returns understood false and french help`() {
+        val result = FrenchDimensionInterpreter.interpret("bonjour il fait beau sur le chantier")
+        assertFalse(result.understood)
+        assertNull(result.hauteurMeters)
+        assertNull(result.largeurMeters)
+        assertNull(result.longueurMeters)
+        assertTrue(result.confirmationSpeechFr.contains("pas compris", ignoreCase = true))
+    }
+}

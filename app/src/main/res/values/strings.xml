@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Devis Vocal</string>
+    <string name="nav_saisie">Saisie vocale</string>
+    <string name="nav_devis">Mes devis</string>
+    <string name="nav_moteurs">Moteurs</string>
+    <string name="offline_badge">100% Hors-ligne</string>
+    <string name="mic_permission_title">Microphone requis</string>
+    <string name="mic_permission_rationale">L\'accès au microphone permet de dicter la hauteur, la largeur et la longueur en français sans connexion internet.</string>
+    <string name="mic_permission_grant">Autoriser le micro</string>
+</resources>
