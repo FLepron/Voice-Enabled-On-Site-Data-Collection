@@ -41,6 +41,11 @@ object FrenchDimensionInterpreter {
         "le", "la", "l", "les", "de", "du", "d", "euh", "hum", "ben", "et"
     )
 
+    private val ambiguousNumberHomophones = setOf(
+        "ceint", "ceints", "sain", "sains", "saint", "saints", "sein", "seins", "seing", "seings",
+        "vin", "vins", "vain", "vains"
+    )
+
     private val priceFillerWords = fillerWords + setOf(
         "au", "par", "en", "metre", "metres", "carre", "carres", "m2", "m²"
     )
@@ -177,13 +182,14 @@ object FrenchDimensionInterpreter {
         prepared = prepared.replace("€", " euros ")
         prepared = prepared.replace(Regex("(\\d+)\\s*m\\s*(\\d{1,2})\\b", RegexOption.IGNORE_CASE), "$1 m $2")
         prepared = prepared.replace(
-            Regex("(\\d+(?:__DEC__\\d+)?)\\s*(centi[-\\s]?m[eè]tres?|milli[-\\s]?m[eè]tres?|d[eé]ci[-\\s]?m[eè]tres?|m[eè]tres?|cm|mm|dm|m)\\b", RegexOption.IGNORE_CASE),
+            Regex("(\\d+(?:__DEC__\\d+)?)\\s*(centi[-\\s]?m[eè]tres?|milli[-\\s]?m[eè]tres?|d[eé]ci[-\\s]?m[eè]tres?|m[eè]tres?|ma[iî]tres?|mettre|cm|mm|dm|m)\\b", RegexOption.IGNORE_CASE),
             "$1 $2"
         )
 
         prepared = prepared.replace(Regex("\\bcenti[-\\s]+m[eè]tres?\\b", RegexOption.IGNORE_CASE), "centimetres")
         prepared = prepared.replace(Regex("\\bmilli[-\\s]+m[eè]tres?\\b", RegexOption.IGNORE_CASE), "millimetres")
         prepared = prepared.replace(Regex("\\bd[eé]ci[-\\s]+m[eè]tres?\\b", RegexOption.IGNORE_CASE), "decimetres")
+        prepared = prepared.replace(Regex("\\bm['’][eê]tres?\\b", RegexOption.IGNORE_CASE), "metre")
         prepared = prepared.replace(Regex("\\bsous[-\\s]+plafond\\b", RegexOption.IGNORE_CASE), "plafond")
         prepared = prepared.replace(Regex("\\bm[²2]\\b", RegexOption.IGNORE_CASE), "m2")
 
@@ -349,7 +355,7 @@ object FrenchDimensionInterpreter {
     }
 
     private fun detectUnit(norm: String): Unit? = when (norm) {
-        "m", "metre", "metres" -> Unit.METER
+        "m", "metre", "metres", "maitre", "maitres", "mettre" -> Unit.METER
         "cm", "centimetre", "centimetres" -> Unit.CENTIMETER
         "mm", "millimetre", "millimetres" -> Unit.MILLIMETER
         "dm", "decimetre", "decimetres" -> Unit.DECIMETER
@@ -378,6 +384,15 @@ object FrenchDimensionInterpreter {
         if (norm == "un" || norm == "une") {
             val next = tokens.getOrNull(idx + 1)?.norm
             return next != null && (detectUnit(next) != null || next == "virgule" || next == "point")
+        }
+        if (norm in ambiguousNumberHomophones) {
+            val next = tokens.getOrNull(idx + 1)?.norm
+            return next != null && (
+                detectUnit(next) != null ||
+                    next == "virgule" ||
+                    next == "point" ||
+                    FrenchNumberParser.isNumberToken(next)
+                )
         }
         return FrenchNumberParser.isNumberToken(norm)
     }

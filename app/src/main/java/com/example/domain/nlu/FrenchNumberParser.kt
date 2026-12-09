@@ -16,6 +16,16 @@ object FrenchNumberParser {
         "trois" to 3,
         "quatre" to 4,
         "cinq" to 5,
+        "ceint" to 5,
+        "ceints" to 5,
+        "sain" to 5,
+        "sains" to 5,
+        "saint" to 5,
+        "saints" to 5,
+        "sein" to 5,
+        "seins" to 5,
+        "seing" to 5,
+        "seings" to 5,
         "six" to 6,
         "sept" to 7,
         "huit" to 8,
@@ -29,9 +39,15 @@ object FrenchNumberParser {
         "seize" to 16
     )
 
+    private val twentyWords = setOf("vingt", "vingts", "vin", "vins", "vain", "vains")
+
     private val tensMap = mapOf(
         "vingt" to 20,
         "vingts" to 20,
+        "vin" to 20,
+        "vins" to 20,
+        "vain" to 20,
+        "vains" to 20,
         "trente" to 30,
         "quarante" to 40,
         "cinquante" to 50,
@@ -137,7 +153,7 @@ object FrenchNumberParser {
                 w in connectorWords -> {
                     // "vingt et un", "soixante et onze"
                 }
-                w == "quatre" && i + 1 < words.size && (words[i + 1] == "vingt" || words[i + 1] == "vingts") -> {
+                w == "quatre" && i + 1 < words.size && words[i + 1] in twentyWords -> {
                     current += 80
                     parsedAny = true
                     i += 1

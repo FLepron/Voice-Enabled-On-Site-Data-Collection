@@ -173,4 +173,32 @@ class FrenchDimensionInterpreterTest {
         assertNull(result.hauteurMeters)
         assertNull(result.largeurMeters)
     }
+
+    @Test
+    fun `french measurement homophones work without altering chantier names`() {
+        val r1 = FrenchDimensionInterpreter.interpret(
+            "Chantier Rue Saint-Martin du Vin, auteur deux mettre saint, largeur vin-deux cm, longueur quatre-vin-neuf cm"
+        )
+        assertTrue(r1.understood)
+        assertEquals("Rue Saint-Martin du Vin", r1.nomChantier)
+        assertEquals(2.05, r1.hauteurMeters!!, 0.001)
+        assertEquals(0.22, r1.largeurMeters!!, 0.001)
+        assertEquals(0.89, r1.longueurMeters!!, 0.001)
+
+        val r2 = FrenchDimensionInterpreter.interpret(
+            "Chantier Maître Pierre, hauteur deux maître cinquante, largeur saint m'être vain, longueur ceint centimètres"
+        )
+        assertTrue(r2.understood)
+        assertEquals("Maître Pierre", r2.nomChantier)
+        assertEquals(2.5, r2.hauteurMeters!!, 0.001)
+        assertEquals(5.2, r2.largeurMeters!!, 0.001)
+        assertEquals(0.05, r2.longueurMeters!!, 0.001)
+
+        val r3 = FrenchDimensionInterpreter.interpret("hauteur deux virgule saint mettre")
+        assertTrue(r3.understood)
+        assertEquals(2.5, r3.hauteurMeters!!, 0.001)
+
+        val r4 = FrenchDimensionInterpreter.interpret("le vin de hauteur")
+        assertFalse(r4.understood)
+    }
 }

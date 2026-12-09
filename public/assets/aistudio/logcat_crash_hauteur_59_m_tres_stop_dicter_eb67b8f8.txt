@@ -1,0 +1,214 @@
+--------- beginning of main
+12-09 21:00:10.161  5200  5650 E SimpleEventLog: PreciseAlarmManager resize failed! java.nio.charset.MalformedInputException: Input length = 1
+12-09 21:00:10.225  5200  5650 E SimpleEventLog: PreciseAlarmManager resize failed! java.nio.charset.MalformedInputException: Input length = 1
+12-09 21:00:15.788  2242 31920 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:00:15.792  2242 19533 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
+12-09 21:00:25.206 22010 22019 E System  : Uncaught exception thrown by finalizer
+12-09 21:00:25.206 22010 22019 E System  : java.nio.file.ClosedWatchServiceException
+12-09 21:00:25.206 22010 22019 E System  : 	at sun.nio.fs.AbstractPoller.invoke(AbstractPoller.java:220)
+12-09 21:00:25.206 22010 22019 E System  : 	at sun.nio.fs.AbstractPoller.close(AbstractPoller.java:148)
+12-09 21:00:25.206 22010 22019 E System  : 	at sun.nio.fs.LinuxWatchService$Poller.finalize(LinuxWatchService.java:324)
+12-09 21:00:25.206 22010 22019 E System  : 	at java.lang.Daemons$FinalizerDaemon.doFinalize(Daemons.java:387)
+12-09 21:00:25.206 22010 22019 E System  : 	at java.lang.Daemons$FinalizerDaemon.processReference(Daemons.java:367)
+12-09 21:00:25.206 22010 22019 E System  : 	at java.lang.Daemons$FinalizerDaemon.runInternal(Daemons.java:339)
+12-09 21:00:25.206 22010 22019 E System  : 	at java.lang.Daemons$Daemon.run(Daemons.java:135)
+12-09 21:00:25.206 22010 22019 E System  : 	at java.lang.Thread.run(Thread.java:1571)
+12-09 21:00:25.825  2242 29091 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:00:25.829  2242 29091 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
+12-09 21:00:28.450  3068 13848 E mAFPC_ABC: [READ] [TYPE : 0] saProcess : 0
+12-09 21:00:28.450  3068 13848 E mAFPC_ABC: [READ] END nativeDataRead
+12-09 21:00:28.450  3068 13848 E mAFPC_ABC: [READ] TOTAL TIME = 358486
+--------- beginning of system
+12-09 21:00:31.949  3068  6623 E BatteryStatsService: Invalid uid for waking network packet: -1
+12-09 21:00:34.613  2327  2346 E BatteryDump: !@new_battery_dump : 4355,0,1666,3000,100,265,255,279,265,0,294,279,245,Full,NO_CHARGING,None,Good,PDIC,0,Normal,0,0,10019,0x0,0x10000,0x0,0,0,2188,7112,00000000,4355,4350,0,0,500,0,999,990,0,
+12-09 21:00:35.862  2242 29091 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:00:35.865  2242 29091 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
+12-09 21:00:35.977  3068  3343 E Watchdog: !@Sync: 2646 heap(MB): 169 / 196 FD: 1862 Threads: 603 [2026-12-09 21:00:35.977]
+12-09 21:00:39.224 29776 22166 E HxHelper: No wwwAuthenticateValue found
+12-09 21:00:39.224 29776 22166 E HxAuthDelegate: Null WWWAuthenticateValue for accountId: 32768
+12-09 21:00:39.414 15759 15801 E ActivityThread: Failed to find provider info for com.microsoft.intune.mam.policy
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: The exception is  stream was reset: CANCEL
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: okhttp3.internal.http2.Http2Stream$FramingSource.read(SourceFile:48)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: okhttp3.internal.connection.Exchange$ResponseBodySource.read(SourceFile:13)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: okio.RealBufferedSource.exhausted(SourceFile:18)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: com.microsoft.office.outlook.http.HttpRequestCallback.onResponse(SourceFile:97)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: okhttp3.internal.connection.RealCall$AsyncCall.run(SourceFile:52)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+12-09 21:00:40.514 29776 22174 E ExceptionStackTrace: java.lang.Thread.run(Thread.java:1571)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: The exception is  Canceled
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: com.microsoft.intune.mam.client.app.l.a(SourceFile:2)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.connection.ExchangeFinder.findConnection(SourceFile:360)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.connection.ExchangeFinder.findHealthyConnection(SourceFile:0)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.connection.ExchangeFinder.find(SourceFile:43)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.connection.RealCall.initExchange$okhttp(SourceFile:26)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.connection.ConnectInterceptor.intercept(SourceFile:10)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.http.RealInterceptorChain.proceed(SourceFile:103)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.cache.CacheInterceptor.intercept(SourceFile:187)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.http.RealInterceptorChain.proceed(SourceFile:103)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.http.BridgeInterceptor.intercept(SourceFile:169)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.http.RealInterceptorChain.proceed(SourceFile:103)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(SourceFile:30)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.http.RealInterceptorChain.proceed(SourceFile:103)
+12-09 21:00:40.531 29776 22197 E ExceptionStackTrace: okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(SourceFile:116)
+12-09 21:00:45.896  2242 29091 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:00:45.898  2242 31920 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
+12-09 21:00:55.933  2242 19532 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:00:55.935  2242  2299 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
+12-09 21:00:57.773  3068  6623 E BatteryStatsService: Invalid uid for waking network packet: -1
+12-09 21:00:58.535  3068 13848 E mAFPC_ABC: [READ] [TYPE : 0] saProcess : 0
+12-09 21:00:58.535  3068 13848 E mAFPC_ABC: [READ] END nativeDataRead
+12-09 21:00:58.535  3068 13848 E mAFPC_ABC: [READ] TOTAL TIME = 358486
+12-09 21:01:02.206  5777 22265 E pageboostd: alp start : app comaistudiodevisvocalbptxmw
+12-09 21:01:02.207  5777 22265 E pageboostd: comaistudiodevisvocalbptxmw, amt 0 scnt 0 fcnt 0
+12-09 21:01:02.207  5777 22265 E pageboostd: comaistudiodevisvocalbptxmw, amt 0 scnt 0 fcnt 0
+12-09 21:01:02.207  5777 22265 E pageboostd: alp end : app comaistudiodevisvocalbptxmw data_amount 0
+12-09 21:01:02.265  2389  2389 E SurfaceFlinger: alpha changed 1.000 -> 0.000 - Surface(name=Task=17570#17921)/@0xeee0556_transition-leash#17926
+12-09 21:01:02.266  5777  5777 E pageboostd: Received HALT command code 2
+12-09 21:01:02.281  3068  8678 E TransitionChain: Can't collect into a chain with no transition
+12-09 21:01:02.281  5078  5101 E CompatUIController: no activity bounds
+12-09 21:01:02.287 29776 22190 E HxForceSyncUtil: SimulatedWatermarkPushNotification failed for account 73 00000000-0000-0000-2345-100200000000
+12-09 21:01:02.287 29776 22190 E HxForceSyncUtil: kotlinx.coroutines.JobCancellationException: Job was cancelled; job=r1{Cancelling}@6a815f6
+12-09 21:01:02.293 29776 22288 E HxForceSyncUtil: Sync failed
+12-09 21:01:02.293 29776 22288 E HxForceSyncUtil: kotlinx.coroutines.JobCancellationException: Job was cancelled; job=r1{Cancelling}@6a815f6
+12-09 21:01:02.299  2389  2389 E SurfaceFlinger: alpha changed 0.000 -> 0.681 - Surface(name=Task=17570#17921)/@0xeee0556_transition-leash#17926
+12-09 21:01:02.306  2389  4497 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::acquire()
+12-09 21:01:02.570  3068  5327 E WindowManager: win=Window{6f01a7a u0 com.samsung.android.spay.pay.HintService} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.WindowManagerService.tryStartExitingAnimation:204 com.android.server.wm.WindowManagerService.relayoutWindow:1325 com.android.server.wm.Session.relayout:29 com.android.server.wm.Session.relayoutAsync2:16 android.view.IWindowSession$Stub.onTransact:918 com.android.server.wm.Session.onTransact:0 android.os.Binder.execTransactInternal:1418 
+12-09 21:01:02.588 22267 22296 E Adreno-AppProfiles: QSPM AIDL service doesn't exist
+12-09 21:01:03.003 22267 22267 E BufferQueueProducer: Unable to open libpenguin.so: dlopen failed: library "libpenguin.so" not found.
+12-09 21:01:03.003 22267 22267 E visvocal.bptxmw: Unable to open libpenguin.so: dlopen failed: library "libpenguin.so" not found.
+12-09 21:01:03.552  5777  5777 E pageboostd: Received HALT command code 2
+12-09 21:01:03.557  3068  6626 E WindowManager: win=Window{6f8ee1c u0 com.sec.android.app.launcher/com.sec.android.app.launcher.activities.LauncherActivity} destroySurfaces: appStopped=true cleanupOnResume=false win.mWindowRemovalAllowed=false win.mRemoveOnExit=false win.mViewVisibility=8 caller=com.android.server.wm.ActivityRecord.destroySurfaces:23 com.android.server.wm.ActivityRecord.activityStopped:295 com.android.server.wm.ActivityClientController.activityStopped:105 android.app.IActivityClientController$Stub.onTransact:833 com.android.server.wm.ActivityClientController.onTransact:0 android.os.Binder.execTransactInternal:1418 android.os.Binder.execTransact:1372 
+12-09 21:01:03.599  9509  1727 E AccessibilityService: bindInput must be paired with unbindInput.
+12-09 21:01:03.607  2389  2389 E SurfaceFlinger: alpha changed 1.000 -> 0.000 - Surface(name=86c69ea InputMethod#193)/@0x3e6ea8e - animation-leash of insets_animation#17940
+12-09 21:01:03.636  9351 23110 E AtomicFile: Failed to rename /data/user_de/0/com.samsung.android.honeyboard/files/selected.json.new to /data/user_de/0/com.samsung.android.honeyboard/files/selected.json
+12-09 21:01:03.772  2242 31920 E PAL: ResourceManager: updateECDeviceMap: 6059: Cannot reset as ec ref not present
+12-09 21:01:03.772  2242 31920 E PAL: CustomVAInterface: SetParameter: 211: Unsupported param id 2
+12-09 21:01:03.772  2242 31920 E PAL: CustomVAInterface: GetParameter: 297: Unsupported param id 30
+12-09 21:01:03.787  2242 31920 E PAL: CustomVAInterface: SetParameter: 211: Unsupported param id 4
+12-09 21:01:03.790  2242 31920 E AGM: session: session_stop: 1205 session not in STARTED state, current state:4
+12-09 21:01:04.817  2327  2346 E BatteryDump: !@new_battery_dump : 4355,6,1666,3000,100,264,255,298,264,0,296,298,244,Full,NO_CHARGING,None,Good,PDIC,0,Normal,0,0,10019,0x0,0x10000,0x0,0,0,2188,7112,00000000,4355,4348,6,0,500,0,999,990,0,
+12-09 21:01:04.887 23118 23118 E GWP-MobilityDetectionSe: Intent is null. Maybe the service is restarted by the system.
+12-09 21:01:04.939 22661 20392 E tflite  : third_party/tensorflow/lite/core/subgraph.cc:1144 tensor.data.raw != nullptr was not true.
+12-09 21:01:05.262  3068 13700 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-09 21:01:05.338  3068  4825 E SemWifiLinkQualityMonitor: Too old or invalid TMI: currentTime=1796846465338 lastDateWindow=1796846462000
+12-09 21:01:05.977  2242 31920 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:01:05.979  2242 31920 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
+12-09 21:01:05.993  3068  3343 E Watchdog: !@Sync: 2647 heap(MB): 172 / 196 FD: 1863 Threads: 603 [2026-12-09 21:01:05.993]
+12-09 21:01:06.499  2242 23162 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8247 Error[19]: No calibration found
+12-09 21:01:06.499  2242 23162 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8247 Error[19]: No calibration found
+12-09 21:01:06.499  2242 23162 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8247 Error[19]: No calibration found
+12-09 21:01:06.499  2242 23162 E PAL: SessionAlsaPcm: start: 1181: miid : 46f9 id = 115, data CODEC_DMA-LPAIF_RXTX-TX-3
+12-09 21:01:06.500  2242 23162 E AGM: graph: configure_buffer_params: 300 Unsupported buffer mode : 0, Default to Blocking
+12-09 21:01:06.508 23145 23145 E GlassesObserver: Ph_[start failed, Failed to find provider com.samsung.wearable.armanager.langai for user 0; expected to find a valid ContentProvider for this authority] [main] 
+12-09 21:01:06.512  2242 23162 E PAL: ResourceManager: checkandEnableECForTXStream_l: 4358: EC is disabled for usecase 2 of device 26.
+12-09 21:01:06.552  2242 31920 E PAL: CustomVAInterface: SetParameter: 211: Unsupported param id 1
+12-09 21:01:06.552  2242 31920 E PAL: CustomVAInterface: SetParameter: 211: Unsupported param id 12
+12-09 21:01:06.552  2242 31920 E PAL: CustomVAInterface: SetParameter: 211: Unsupported param id 3
+12-09 21:01:06.560 23145 23174 E BWU@DspControlUtil: Failed to start recognition -16
+12-09 21:01:06.742 23181 23181 E BCL@Vendor: (SecConfigurationService) Null SemDesktopModeManager
+12-09 21:01:06.756 23145 23169 E PrivacySensorUtils: Ph_addListener [ForkJoinPool.commonPool-worker-1] 
+12-09 21:01:06.756 23145 23169 E PrivacySensorUtils: Ph_try to add listener [ForkJoinPool.commonPool-worker-1] 
+12-09 21:01:06.760  2121 21804 E engmode_world: Unknown token(00/00/00)
+12-09 21:01:06.760  1373  1373 E engmode_aidl_service: error to server(0xd0060012)
+12-09 21:01:06.769 23145 23182 E BWU@DspControlUtil: Failed to start recognition -16
+12-09 21:01:08.359  3068  4825 E SemWifiLinkQualityMonitor: Too old or invalid TMI: currentTime=1796846468359 lastDateWindow=1796846462000
+12-09 21:01:09.563 23145 23145 E BWU@DspControlUtil: Failed to start recognition -16
+12-09 21:01:09.563 23145 23145 E BWU@DspControlService: Fast failure attempting to start recognition for DspControlImpl{model=DspModelType{keyword='hibixby', type=Normal}, isStarted=false, isKeyphraseDetected=false, isPaused=true}
+12-09 21:01:09.698  5119  5119 E SatelliteController: registerForSatelliteModemStateChanged: mSatelliteSessionController is not initialized yet
+12-09 21:01:09.698  5119  5119 E SatelliteController: unregisterForModemStateChanged: mSatelliteSessionController is not initialized yet
+12-09 21:01:09.773 23145 23145 E BWU@DspControlUtil: Failed to start recognition -16
+12-09 21:01:09.773 23145 23145 E BWU@DspControlService: Fast failure attempting to start recognition for DspControlImpl{model=DspModelType{keyword='hibixby', type=Normal}, isStarted=false, isKeyphraseDetected=false, isPaused=true}
+12-09 21:01:10.127  2242  2299 E PAL: ResourceManager: checkandEnableECForTXStream_l: 4358: EC is disabled for usecase 2 of device 26.
+12-09 21:01:10.127  2242  2299 E PAL: StreamPCM: stop: 738: In PAL_AUDIO_INPUT case, device count - 1
+12-09 21:01:10.151 23145 23145 E BWU@DspControlUtil: OnServiceStateChanged 0
+12-09 21:01:10.157  2242  2299 E PAL: CustomVAInterface: SetParameter: 211: Unsupported param id 2
+12-09 21:01:10.164  2242  2299 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8247 Error[19]: No calibration found
+12-09 21:01:10.164  2242  2299 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8247 Error[19]: No calibration found
+12-09 21:01:10.164  2242  2299 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetProcSubgraphCalDataPersist:8247 Error[19]: No calibration found
+12-09 21:01:10.167  2242  2299 E PLUGIN: pcm: agm_pcm_mmap: 850 agm_pcm_mmap: boundary: 0x50000000, size_frames: 0x14000
+12-09 21:01:10.184 23145 23145 E BWU@DspControlUtil: OnServiceStateChanged 0
+--------- beginning of crash
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: FATAL EXCEPTION: main
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: Process: com.aistudio.devisvocal.bptxmw, PID: 22267
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: java.lang.NoClassDefFoundError: Failed resolution of: Lcom/example/domain/nlu/FrenchDimensionInterpreter;
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.example.ui.MainViewModel.processVoiceTranscript(MainViewModel.kt:157)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.example.ui.MainViewModel.toggleVoiceCapture$lambda$0(MainViewModel.kt:150)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.example.ui.MainViewModel$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.example.voice.OfflineSttManager.finishWithTranscript$lambda$0(OfflineSttManager.kt:368)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.example.voice.OfflineSttManager$$ExternalSyntheticLambda7.run(D8$$SyntheticClass:0)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:321)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:422)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10616)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:635)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:982)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: Didn't find class "com.example.domain.nlu.FrenchDimensionInterpreter" on path: DexPathList[[zip file "/data/app/~~x6GNW99vIXMbkwlOfTK7XQ==/com.aistudio.devisvocal.bptxmw-neZiLEwRym5k8qgqXNxGBA==/base.apk"],nativeLibraryDirectories=[/data/app/~~x6GNW99vIXMbkwlOfTK7XQ==/com.aistudio.devisvocal.bptxmw-neZiLEwRym5k8qgqXNxGBA==/lib/arm64, /data/app/~~x6GNW99vIXMbkwlOfTK7XQ==/com.aistudio.devisvocal.bptxmw-neZiLEwRym5k8qgqXNxGBA==/base.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:279)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+12-09 21:01:10.190 22267 22267 E AndroidRuntime: 	... 14 more
+12-09 21:01:10.221  3068  8678 E ActivityManager: Sending non-protected broadcast com.sec.android.intent.action.APP_HQM_SEND_REQ from system 8468:com.sec.android.diagmonagent/1000 pkg com.sec.android.diagmonagent
+12-09 21:01:10.221  3068  8678 E ActivityManager: java.lang.Throwable
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(qb/116994816 c802c42adc1a1974c41f9bbf020015f64f5d131ad8f30a75bf1a8cea277cc04c:251)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(qb/116994816 c802c42adc1a1974c41f9bbf020015f64f5d131ad8f30a75bf1a8cea277cc04c:4131)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at com.android.server.am.BroadcastController.broadcastIntentLocked(qb/116994816 c802c42adc1a1974c41f9bbf020015f64f5d131ad8f30a75bf1a8cea277cc04c:222)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(qb/116994816 c802c42adc1a1974c41f9bbf020015f64f5d131ad8f30a75bf1a8cea277cc04c:111)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact$broadcastIntentWithFeature$(IActivityManager.java:12675)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:3281)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(qb/116994816 c802c42adc1a1974c41f9bbf020015f64f5d131ad8f30a75bf1a8cea277cc04c:453)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1413)
+12-09 21:01:10.221  3068  8678 E ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1372)
+12-09 21:01:10.248  2302  2338 E ANDR-PERF-UTIL: ANDR-PERF-UTIL: change_node_val() 319: Failed to update node /proc/sys/walt/sched_low_latency with value 22296 0
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22303, err = -1
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22304, err = -1
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22267, err = -1
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22296, err = -1
+12-09 21:01:10.248  2302  2338 E ANDR-PERF-OPTSHANDLER: ANDR-PERF-OPTSHANDLER: sched_reset_low_latency() 3683: can't reset low latency for tid 22296
+12-09 21:01:10.248  2302  2338 E ANDR-PERF-RESOURCEQS: ANDR-PERF-RESOURCEQS: RemoveAndApply() 362: Failed to reset optimization [3, 52]
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22303, err = -1
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22304, err = -1
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22267, err = -1
+12-09 21:01:10.248  2257  2298 E HYPER-HAL: [HandlerUClamp.cpp]set_uclamp_min(): sched_setattr failed for thread 22296, err = -1
+12-09 21:01:10.248  2302  2338 E ANDR-PERF-UTIL: ANDR-PERF-UTIL: change_node_val() 319: Failed to update node /proc/sys/walt/sched_low_latency with value 22267 0
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-OPTSHANDLER: ANDR-PERF-OPTSHANDLER: sched_reset_low_latency() 3683: can't reset low latency for tid 22267
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-RESOURCEQS: ANDR-PERF-RESOURCEQS: RemoveAndApply() 362: Failed to reset optimization [3, 52]
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-UTIL: ANDR-PERF-UTIL: change_node_val() 319: Failed to update node /proc/sys/walt/sched_low_latency with value 22304 0
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-OPTSHANDLER: ANDR-PERF-OPTSHANDLER: sched_reset_low_latency() 3683: can't reset low latency for tid 22304
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-RESOURCEQS: ANDR-PERF-RESOURCEQS: RemoveAndApply() 362: Failed to reset optimization [3, 52]
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-UTIL: ANDR-PERF-UTIL: change_node_val() 319: Failed to update node /proc/sys/walt/sched_low_latency with value 22303 0
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-OPTSHANDLER: ANDR-PERF-OPTSHANDLER: sched_reset_low_latency() 3683: can't reset low latency for tid 22303
+12-09 21:01:10.249  2302  2338 E ANDR-PERF-RESOURCEQS: ANDR-PERF-RESOURCEQS: RemoveAndApply() 362: Failed to reset optimization [3, 52]
+12-09 21:01:10.282  2389  2389 E SurfaceFlinger: alpha changed 1.000 -> 0.000 - Surface(name=Task=1#54)/@0x26faa34_transition-leash#17955
+12-09 21:01:10.324  2389  2389 E SurfaceFlinger: alpha changed 0.000 -> 1.000 - Surface(name=Task=1#54)/@0x26faa34_transition-leash#17955
+12-09 21:01:10.328  2389  4497 E NativeCustomFrequencyManager: [NativeCFMS] BpCustomFrequencyManager::acquire()
+12-09 21:01:10.341  2389  2389 E SurfaceFlinger: alpha changed 1.000 -> 0.000 - Surface(name=86c69ea InputMethod#193)/@0x3e6ea8e - animation-leash of insets_animation#17958
+12-09 21:01:10.524  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.000375, clamping
+12-09 21:01:10.532  2389  2389 E SurfaceFlinger: alpha changed 0.022 -> 0.000 - Surface(name=Task=17570#17921)/@0x8d92346_transition-leash#17954
+12-09 21:01:10.533  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.016384, clamping
+12-09 21:01:10.541  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.027246, clamping
+12-09 21:01:10.549  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.037181, clamping
+12-09 21:01:10.557  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.042785, clamping
+12-09 21:01:10.566  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.047539, clamping
+12-09 21:01:10.574  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.049074, clamping
+12-09 21:01:10.582  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.050438, clamping
+12-09 21:01:10.591  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.049232, clamping
+12-09 21:01:10.599  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.046872, clamping
+12-09 21:01:10.607  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.044773, clamping
+12-09 21:01:10.616  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.040076, clamping
+12-09 21:01:10.624  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.034496, clamping
+12-09 21:01:10.633  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.029535, clamping
+12-09 21:01:10.641  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.022974, clamping
+12-09 21:01:10.649  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.014703, clamping
+12-09 21:01:10.658  5477  5477 E SurfaceComposerClient: SurfaceComposerClient::Transaction::setAlpha: invalid alpha -0.007352, clamping
+12-09 21:01:10.665  3068  5178 E libbinder.IPCThreadState: Binder transaction failure. id: 43201781, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+12-09 21:01:10.671  3068  5178 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{a41ee06 #17570 type=standard A=10605:com.aistudio.devisvocal.bptxmw}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@cb28171
+12-09 21:01:10.672  3068  5178 E WindowOrganizerController: Attempting to externally change a non-organized container: Task{a41ee06 #17570 type=standard A=10605:com.aistudio.devisvocal.bptxmw}={handlePackageUpdate:false,} playercount=2 taskorg=android.window.ITaskOrganizer$Stub$Proxy@cb28171
+12-09 21:01:10.683  2389  2389 E BpTransactionCompletedListener: Failed to transact (-32)
+12-09 21:01:10.686  3068  4916 E ConsumerBase: [ImageReader-1856x2160f1m1-3068-434] abandonLocked: ConsumerBase is abandoned!
+12-09 21:01:13.679  3068 13700 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-09 21:01:16.011  2242  2299 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3002, status -11
+12-09 21:01:16.015  2242  2299 E PAL: API: pal_set_param: 1369: Failed to set global parameter 3001, status -11
