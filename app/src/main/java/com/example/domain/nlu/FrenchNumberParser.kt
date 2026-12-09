@@ -137,14 +137,14 @@ object FrenchNumberParser {
                 w in connectorWords -> {
                     // "vingt et un", "soixante et onze"
                 }
-                w in unitsMap -> {
-                    current += unitsMap.getValue(w)
-                    parsedAny = true
-                }
                 w == "quatre" && i + 1 < words.size && (words[i + 1] == "vingt" || words[i + 1] == "vingts") -> {
                     current += 80
                     parsedAny = true
                     i += 1
+                }
+                w in unitsMap -> {
+                    current += unitsMap.getValue(w)
+                    parsedAny = true
                 }
                 w in tensMap -> {
                     current += tensMap.getValue(w)

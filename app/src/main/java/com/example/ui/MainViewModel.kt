@@ -42,14 +42,17 @@ data class DevisFormState(
     val lastResponseMessage: String? = null,
     val lastUnderstood: Boolean? = null,
     val recentlyUpdatedFields: Set<DimensionField> = emptySet(),
+    val chantierRecentlyUpdated: Boolean = false,
+    val prixRecentlyUpdated: Boolean = false,
     val modelImportInProgress: Boolean = false,
     val modelImportFeedback: String? = null,
     val bannerFeedback: String? = null
 ) {
-    val hauteurMeters: Double? get() = parseDecimal(hauteurText)
-    val largeurMeters: Double? get() = parseDecimal(largeurText)
-    val longueurMeters: Double? get() = parseDecimal(longueurText)
-    val prixAuM2: Double get() = parseDecimal(prixAuM2Text) ?: 45.0
+    val hauteurMeters: Double? get() = parsePositiveDecimal(hauteurText)
+    val largeurMeters: Double? get() = parsePositiveDecimal(largeurText)
+    val longueurMeters: Double? get() = parsePositiveDecimal(longueurText)
+    val prixAuM2Parsed: Double? get() = parseNonNegativeDecimal(prixAuM2Text)
+    val prixAuM2: Double get() = prixAuM2Parsed ?: 0.0
 
     val surfaceSolM2: Double?
         get() {
@@ -75,15 +78,25 @@ data class DevisFormState(
         }
 
     val montantEstimeEur: Double?
-        get() = surfaceSolM2?.let { it * prixAuM2 }
+        get() {
+            val surface = surfaceSolM2 ?: return null
+            val unitPrice = prixAuM2Parsed ?: return null
+            return surface * unitPrice
+        }
 
     val hasAnyDimension: Boolean
         get() = hauteurMeters != null || largeurMeters != null || longueurMeters != null
 
-    private fun parseDecimal(text: String): Double? {
+    private fun parsePositiveDecimal(text: String): Double? {
         val cleaned = text.trim().replace(',', '.')
         if (cleaned.isEmpty()) return null
         return cleaned.toDoubleOrNull()?.takeIf { it > 0.0 }
+    }
+
+    private fun parseNonNegativeDecimal(text: String): Double? {
+        val cleaned = text.trim().replace(',', '.')
+        if (cleaned.isEmpty()) return null
+        return cleaned.toDoubleOrNull()?.takeIf { it >= 0.0 }
     }
 }
 
@@ -151,27 +164,36 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     lastTranscript = transcript,
                     lastResponseMessage = result.confirmationSpeechFr,
                     lastUnderstood = true,
-                    recentlyUpdatedFields = emptySet()
+                    recentlyUpdatedFields = emptySet(),
+                    chantierRecentlyUpdated = false,
+                    prixRecentlyUpdated = false
                 )
             } else if (result.understood) {
                 current.copy(
+                    nomChantier = result.nomChantier ?: current.nomChantier,
                     hauteurText = result.hauteurMeters?.let { FrenchFormatters.formatInputText(it) }
                         ?: current.hauteurText,
                     largeurText = result.largeurMeters?.let { FrenchFormatters.formatInputText(it) }
                         ?: current.largeurText,
                     longueurText = result.longueurMeters?.let { FrenchFormatters.formatInputText(it) }
                         ?: current.longueurText,
+                    prixAuM2Text = result.prixAuM2Eur?.let { FrenchFormatters.formatInputText(it) }
+                        ?: current.prixAuM2Text,
                     lastTranscript = transcript,
                     lastResponseMessage = result.confirmationSpeechFr,
                     lastUnderstood = true,
-                    recentlyUpdatedFields = result.updatedFieldSet
+                    recentlyUpdatedFields = result.updatedFieldSet,
+                    chantierRecentlyUpdated = result.nomChantier != null,
+                    prixRecentlyUpdated = result.prixAuM2Eur != null
                 )
             } else {
                 current.copy(
                     lastTranscript = transcript,
                     lastResponseMessage = result.confirmationSpeechFr,
                     lastUnderstood = false,
-                    recentlyUpdatedFields = emptySet()
+                    recentlyUpdatedFields = emptySet(),
+                    chantierRecentlyUpdated = false,
+                    prixRecentlyUpdated = false
                 )
             }
         }
@@ -180,10 +202,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             ttsManager.speak(result.confirmationSpeechFr)
         }
 
-        if (result.updatedFieldSet.isNotEmpty()) {
+        if (result.updatedFieldSet.isNotEmpty() || result.nomChantier != null || result.prixAuM2Eur != null) {
             viewModelScope.launch {
                 delay(2800)
-                _formState.update { it.copy(recentlyUpdatedFields = emptySet()) }
+                _formState.update {
+                    it.copy(
+                        recentlyUpdatedFields = emptySet(),
+                        chantierRecentlyUpdated = false,
+                        prixRecentlyUpdated = false
+                    )
+                }
             }
         }
     }
@@ -194,15 +222,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun updateNomChantier(value: String) {
-        _formState.update { it.copy(nomChantier = value) }
+        val alphanumeric = value
+            .filter { it.isLetterOrDigit() || it == ' ' || it == '-' || it == '\'' || it == '_' }
+            .take(64)
+        _formState.update { it.copy(nomChantier = alphanumeric) }
     }
 
     fun updateNomPiece(value: String) {
-        _formState.update { it.copy(nomPiece = value) }
+        _formState.update { it.copy(nomPiece = value.take(48)) }
     }
 
     fun updateDimensionText(field: DimensionField, value: String) {
-        val sanitized = value.filter { it.isDigit() || it == ',' || it == '.' }
+        val sanitized = sanitizeDecimalInput(value, maxDecimalPlaces = 3)
         _formState.update {
             when (field) {
                 DimensionField.HAUTEUR -> it.copy(hauteurText = sanitized)
@@ -213,8 +244,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun updatePrixAuM2Text(value: String) {
-        val sanitized = value.filter { it.isDigit() || it == ',' || it == '.' }
+        val sanitized = sanitizeDecimalInput(value, maxDecimalPlaces = 2)
         _formState.update { it.copy(prixAuM2Text = sanitized) }
+    }
+
+    private fun sanitizeDecimalInput(raw: String, maxDecimalPlaces: Int): String {
+        val builder = StringBuilder()
+        var hasSeparator = false
+        var decimalCount = 0
+        for (ch in raw) {
+            when {
+                ch.isDigit() -> {
+                    if (!hasSeparator || decimalCount < maxDecimalPlaces) {
+                        builder.append(ch)
+                        if (hasSeparator) decimalCount++
+                    }
+                }
+                (ch == ',' || ch == '.') && !hasSeparator -> {
+                    if (builder.isEmpty()) builder.append('0')
+                    builder.append(ch)
+                    hasSeparator = true
+                }
+            }
+        }
+        return builder.toString()
     }
 
     fun updateNotes(value: String) {

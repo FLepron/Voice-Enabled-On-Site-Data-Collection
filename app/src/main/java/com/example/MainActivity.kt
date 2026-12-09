@@ -1,9 +1,16 @@
 package com.example
 
+import android.animation.ObjectAnimator
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.animation.doOnEnd
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -53,7 +60,26 @@ import com.example.ui.theme.DevisVocalTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+
+        var keepSplashOnScreen = savedInstanceState == null
+        if (keepSplashOnScreen) {
+            Handler(Looper.getMainLooper()).postDelayed({
+                keepSplashOnScreen = false
+            }, 900L)
+        }
+        splashScreen.setKeepOnScreenCondition { keepSplashOnScreen }
+        splashScreen.setOnExitAnimationListener { splashScreenViewProvider ->
+            val splashView = splashScreenViewProvider.view
+            val fadeOut = ObjectAnimator.ofFloat(splashView, View.ALPHA, 1f, 0f).apply {
+                interpolator = DecelerateInterpolator()
+                duration = 260L
+                doOnEnd { splashScreenViewProvider.remove() }
+            }
+            fadeOut.start()
+        }
+
         enableEdgeToEdge()
         setContent {
             DevisVocalTheme {

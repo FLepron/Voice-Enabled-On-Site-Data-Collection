@@ -78,6 +78,55 @@ class FrenchDimensionInterpreterTest {
         assertNull(result.hauteurMeters)
         assertNull(result.largeurMeters)
         assertNull(result.longueurMeters)
+        assertNull(result.nomChantier)
+        assertNull(result.prixAuM2Eur)
         assertTrue(result.confirmationSpeechFr.contains("pas compris", ignoreCase = true))
+    }
+
+    @Test
+    fun `extracts alphanumeric chantier name and floating point price per sqm`() {
+        val result = FrenchDimensionInterpreter.interpret(
+            "Chantier Villa Martin 12B, hauteur 2,5 mètres, largeur 3 mètres, longueur 4 mètres, prix 48,50 euros par mètre carré"
+        )
+        assertTrue(result.understood)
+        assertEquals("Villa Martin 12B", result.nomChantier)
+        assertEquals(2.5, result.hauteurMeters!!, 0.001)
+        assertEquals(3.0, result.largeurMeters!!, 0.001)
+        assertEquals(4.0, result.longueurMeters!!, 0.001)
+        assertEquals(48.5, result.prixAuM2Eur!!, 0.001)
+    }
+
+    @Test
+    fun `extracts spoken french floating price and euro cents`() {
+        val result = FrenchDimensionInterpreter.interpret("Tarif quarante cinq euros cinquante du mètre carré")
+        assertTrue(result.understood)
+        assertEquals(45.5, result.prixAuM2Eur!!, 0.001)
+    }
+
+    @Test
+    fun `regression - longueur sept cent quatre-vingt-neuf cm parses as 789 cm and 7,89 m`() {
+        val result = FrenchDimensionInterpreter.interpret("longueur sept cent quatre-vingt-neuf cm")
+        assertTrue(result.understood)
+        assertEquals(7.89, result.longueurMeters!!, 0.001)
+        assertTrue(result.confirmationSpeechFr.contains("789 centimètres"))
+        assertTrue(result.confirmationSpeechFr.contains("7 virgule 89 mètres"))
+    }
+
+    @Test
+    fun `parses french 70 to 99 numbers accurately with or without hyphens`() {
+        val r80 = FrenchDimensionInterpreter.interpret("largeur quatre-vingts cm")
+        assertEquals(0.80, r80.largeurMeters!!, 0.001)
+
+        val r85Space = FrenchDimensionInterpreter.interpret("hauteur deux mètres quatre vingt cinq")
+        assertEquals(2.85, r85Space.hauteurMeters!!, 0.001)
+
+        val r99 = FrenchDimensionInterpreter.interpret("longueur quatre-vingt-dix-neuf cm")
+        assertEquals(0.99, r99.longueurMeters!!, 0.001)
+
+        val r75 = FrenchDimensionInterpreter.interpret("hauteur soixante-quinze cm")
+        assertEquals(0.75, r75.hauteurMeters!!, 0.001)
+
+        val r289 = FrenchDimensionInterpreter.interpret("longueur deux virgule quatre-vingt-neuf mètres")
+        assertEquals(2.89, r289.longueurMeters!!, 0.001)
     }
 }

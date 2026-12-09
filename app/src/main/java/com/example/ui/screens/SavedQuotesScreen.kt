@@ -121,7 +121,7 @@ fun SavedQuotesScreen(
                                 shape = RoundedCornerShape(12.dp)
                             ) {
                                 Text(
-                                    text = String.format(Locale.FRANCE, "%.0f € HT", totalMontant),
+                                    text = "${FrenchFormatters.formatCurrencyForDisplay(totalMontant)} HT",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontFamily = JetBrainsMonoFontFamily,
                                     fontWeight = FontWeight.Bold,
@@ -217,7 +217,7 @@ private fun SavedQuoteCard(
                     }
                     devis.montantEstimeEur?.let {
                         if (isNotEmpty()) append(" • ")
-                        append(String.format(Locale.FRANCE, "%.0f €", it))
+                        append(FrenchFormatters.formatCurrencyForDisplay(it))
                     }
                 }.ifEmpty { "Mesures partielles" }
 

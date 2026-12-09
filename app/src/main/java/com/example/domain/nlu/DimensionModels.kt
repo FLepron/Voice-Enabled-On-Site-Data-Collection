@@ -20,6 +20,8 @@ data class DimensionParseResult(
     val hauteurMeters: Double? = null,
     val largeurMeters: Double? = null,
     val longueurMeters: Double? = null,
+    val nomChantier: String? = null,
+    val prixAuM2Eur: Double? = null,
     val extractedFields: List<ParsedDimensionValue> = emptyList(),
     val clearRequested: Boolean = false,
     val understood: Boolean,
@@ -43,6 +45,16 @@ object FrenchFormatters {
             String.format(Locale.FRANCE, "%.2f", rounded)
                 .trimEnd('0')
                 .trimEnd(',')
+        }
+    }
+
+    fun formatCurrencyForDisplay(value: Double): String {
+        val rounded = kotlin.math.round(value * 100.0) / 100.0
+        val asLong = rounded.toLong()
+        return if (abs(rounded - asLong.toDouble()) < 1e-6) {
+            "$asLong €"
+        } else {
+            String.format(Locale.FRANCE, "%.2f €", rounded)
         }
     }
 

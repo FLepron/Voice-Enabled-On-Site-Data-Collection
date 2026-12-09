@@ -34,9 +34,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AirplanemodeActive
+import androidx.compose.material.icons.rounded.Business
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.ErrorOutline
+import androidx.compose.material.icons.rounded.Euro
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Height
 import androidx.compose.material.icons.rounded.Mic
@@ -192,12 +195,14 @@ fun VoiceQuoteScreen(
                     }
                 }
 
-                // Chantier / Piece Identification
+                // Chantier / Piece / Prix au m² Identification
                 item {
                     SiteMetadataRow(
                         nomChantier = formState.nomChantier,
                         nomPiece = formState.nomPiece,
                         prixAuM2Text = formState.prixAuM2Text,
+                        chantierRecentlyUpdated = formState.chantierRecentlyUpdated,
+                        prixRecentlyUpdated = formState.prixRecentlyUpdated,
                         onNomChantierChange = onNomChantierChange,
                         onNomPieceChange = onNomPieceChange,
                         onPrixChange = onPrixChange
@@ -440,7 +445,7 @@ private fun BlueprintSummaryCard(formState: DevisFormState) {
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Text(
-                                text = String.format(Locale.FRANCE, "%.0f € HT", totalEur),
+                                text = "${FrenchFormatters.formatCurrencyForDisplay(totalEur)} HT",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontWeight = FontWeight.Bold,
@@ -700,42 +705,82 @@ private fun SiteMetadataRow(
     nomChantier: String,
     nomPiece: String,
     prixAuM2Text: String,
+    chantierRecentlyUpdated: Boolean,
+    prixRecentlyUpdated: Boolean,
     onNomChantierChange: (String) -> Unit,
     onNomPieceChange: (String) -> Unit,
     onPrixChange: (String) -> Unit
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         OutlinedTextField(
             value = nomChantier,
             onValueChange = onNomChantierChange,
-            label = { Text("Chantier") },
+            label = { Text("Nom du chantier") },
+            placeholder = { Text("Ex : Villa Martin 12B") },
+            supportingText = { Text("Texte alphanumérique (modifiable au clavier ou à la voix)") },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Rounded.Business,
+                    contentDescription = null,
+                    tint = if (chantierRecentlyUpdated) SuccessEmerald else MaterialTheme.colorScheme.primary
+                )
+            },
+            trailingIcon = {
+                if (nomChantier.isNotEmpty()) {
+                    IconButton(onClick = { onNomChantierChange("") }) {
+                        Icon(
+                            imageVector = Icons.Rounded.Clear,
+                            contentDescription = "Effacer le nom du chantier"
+                        )
+                    }
+                }
+            },
             singleLine = true,
             modifier = Modifier
-                .weight(1.2f)
+                .fillMaxWidth()
                 .testTag("chantier_input")
         )
-        OutlinedTextField(
-            value = nomPiece,
-            onValueChange = onNomPieceChange,
-            label = { Text("Pièce") },
-            singleLine = true,
-            modifier = Modifier
-                .weight(1f)
-                .testTag("piece_input")
-        )
-        OutlinedTextField(
-            value = prixAuM2Text,
-            onValueChange = onPrixChange,
-            label = { Text("€/m²") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            modifier = Modifier
-                .weight(0.75f)
-                .testTag("prix_m2_input")
-        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            OutlinedTextField(
+                value = nomPiece,
+                onValueChange = onNomPieceChange,
+                label = { Text("Pièce") },
+                placeholder = { Text("Ex : Salon") },
+                singleLine = true,
+                modifier = Modifier
+                    .weight(1.1f)
+                    .testTag("piece_input")
+            )
+            OutlinedTextField(
+                value = prixAuM2Text,
+                onValueChange = onPrixChange,
+                label = { Text("Prix (€ / m²)") },
+                placeholder = { Text("45,00") },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Rounded.Euro,
+                        contentDescription = null,
+                        tint = if (prixRecentlyUpdated) SuccessEmerald else MaterialTheme.colorScheme.secondary
+                    )
+                },
+                suffix = { Text("€/m²") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                textStyle = MaterialTheme.typography.titleMedium.copy(
+                    fontFamily = JetBrainsMonoFontFamily
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("prix_m2_input")
+            )
+        }
     }
 }
 
@@ -860,7 +905,7 @@ private fun VoiceTipsStrip() {
                 tint = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = "Exemples : « La pièce a une hauteur de 2,5 mètres » • « Hauteur 2,5 m, longueur 4 m » • « Largeur 312 centimètres »",
+                text = "Exemples : « Chantier Villa Martin 12B, prix 48,50 euros par mètre carré » • « Hauteur 2,5 m, longueur 4 m » • « Largeur 312 centimètres »",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
