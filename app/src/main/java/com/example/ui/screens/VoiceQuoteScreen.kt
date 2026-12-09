@@ -861,7 +861,8 @@ private fun DimensionInputCard(
                 }
                 Text(
                     text = parsedMeters?.let {
-                        "${FrenchFormatters.formatMetersForDisplay(it)} mètres (${(it * 100).toInt()} cm)"
+                        val unitWord = if (it < 2.0) "mètre" else "mètres"
+                        "${FrenchFormatters.formatMetersForDisplay(it)} $unitWord (${FrenchFormatters.formatCentimetersForDisplay(it)} cm)"
                     } ?: "Non renseigné",
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (isRecentlyUpdated) SuccessEmerald else MaterialTheme.colorScheme.onSurfaceVariant

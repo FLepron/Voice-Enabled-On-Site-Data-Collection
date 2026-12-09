@@ -33,6 +33,14 @@ object FrenchDimensionInterpreter {
         "mesure", "mesurant", "sous", "pour", "avec", "et", "une", "un", "la", "le", "les", "l"
     )
 
+    private val trailingFieldLinkWords = setOf(
+        "de", "du", "d", "en", "pour", "sous", "la", "le", "l"
+    )
+
+    private val postDecimalNoiseWords = setOf(
+        "le", "la", "l", "les", "de", "du", "d", "euh", "hum", "ben", "et"
+    )
+
     private val priceFillerWords = fillerWords + setOf(
         "au", "par", "en", "metre", "metres", "carre", "carres", "m2", "m²"
     )
@@ -118,7 +126,7 @@ object FrenchDimensionInterpreter {
                 if (parsed != null) {
                     val (quantity, afterQtyIdx) = parsed
                     var look = afterQtyIdx
-                    while (look < tokens.size && look < afterQtyIdx + 3 && tokens[look].norm in fillerWords) {
+                    while (look < tokens.size && look < afterQtyIdx + 3 && tokens[look].norm in trailingFieldLinkWords) {
                         look++
                     }
                     if (look < tokens.size) {
@@ -256,7 +264,7 @@ object FrenchDimensionInterpreter {
             if (norm == "virgule" || norm == "point") {
                 if (numberTokens.isEmpty()) break
                 numberTokens.add(norm)
-                idx++
+                idx = advancePastPostDecimalNoise(tokens, idx + 1)
             } else if (norm == "et" && numberTokens.isNotEmpty() && idx + 1 < tokens.size && FrenchNumberParser.isNumberToken(tokens[idx + 1].norm)) {
                 numberTokens.add(norm)
                 idx++
@@ -383,7 +391,7 @@ object FrenchDimensionInterpreter {
             if (norm == "virgule" || norm == "point") {
                 if (numberTokens.isEmpty()) break
                 numberTokens.add(norm)
-                idx++
+                idx = advancePastPostDecimalNoise(tokens, idx + 1)
             } else if (norm == "et" && numberTokens.isNotEmpty() && idx + 1 < tokens.size && FrenchNumberParser.isNumberToken(tokens[idx + 1].norm)) {
                 numberTokens.add(norm)
                 idx++
@@ -446,6 +454,20 @@ object FrenchDimensionInterpreter {
         ) to idx
     }
 
+    private fun advancePastPostDecimalNoise(tokens: List<Token>, startIdx: Int): Int {
+        var look = startIdx
+        var skipped = 0
+        while (look < tokens.size && skipped < 2 && tokens[look].norm in postDecimalNoiseWords) {
+            look++
+            skipped++
+        }
+        return if (skipped > 0 && look < tokens.size && FrenchNumberParser.isNumberToken(tokens[look].norm)) {
+            look
+        } else {
+            startIdx
+        }
+    }
+
     private fun isCompoundSubMeterStart(tokens: List<Token>, idx: Int): Boolean {
         val norm = tokens[idx].norm
         if (norm == "un" || norm == "une") return false
@@ -468,23 +490,26 @@ object FrenchDimensionInterpreter {
         values.forEach { item ->
             val metersSpeech = FrenchFormatters.formatMetersForSpeech(item.meters)
             val fieldName = item.field.labelFr.lowercase()
+            val metersWord = if (item.meters < 2.0) "mètre" else "mètres"
             if (item.unitLabel != "m") {
                 val origSpeech = FrenchFormatters.formatMetersForSpeech(item.originalValue)
+                val isOrigSingular = item.originalValue < 2.0
                 val unitWord = when (item.unitLabel) {
-                    "cm" -> "centimètres"
-                    "mm" -> "millimètres"
-                    "dm" -> "décimètres"
-                    else -> "mètres"
+                    "cm" -> if (isOrigSingular) "centimètre" else "centimètres"
+                    "mm" -> if (isOrigSingular) "millimètre" else "millimètres"
+                    "dm" -> if (isOrigSingular) "décimètre" else "décimètres"
+                    else -> if (isOrigSingular) "mètre" else "mètres"
                 }
-                parts.add("$fieldName de $origSpeech $unitWord enregistrée à $metersSpeech mètres")
+                parts.add("$fieldName de $origSpeech $unitWord enregistrée à $metersSpeech $metersWord")
             } else {
-                parts.add("$fieldName à $metersSpeech mètres")
+                parts.add("$fieldName à $metersSpeech $metersWord")
             }
         }
 
         if (prixAuM2Eur != null) {
             val prixSpeech = FrenchFormatters.formatMetersForSpeech(prixAuM2Eur)
-            parts.add("prix à $prixSpeech euros par mètre carré")
+            val euroWord = if (prixAuM2Eur < 2.0) "euro" else "euros"
+            parts.add("prix à $prixSpeech $euroWord par mètre carré")
         }
 
         val joined = when (parts.size) {

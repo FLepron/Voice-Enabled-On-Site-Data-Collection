@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.domain.nlu.FrenchDimensionInterpreter
+import com.example.domain.nlu.FrenchFormatters
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -128,5 +129,48 @@ class FrenchDimensionInterpreterTest {
 
         val r289 = FrenchDimensionInterpreter.interpret("longueur deux virgule quatre-vingt-neuf mètres")
         assertEquals(2.89, r289.longueurMeters!!, 0.001)
+    }
+
+    @Test
+    fun `formats meters and centimeters without floating-point truncation`() {
+        assertEquals("4,56", FrenchFormatters.formatMetersForDisplay(4.56))
+        assertEquals("456", FrenchFormatters.formatCentimetersForDisplay(4.56))
+
+        assertEquals("1,13", FrenchFormatters.formatMetersForDisplay(1.13))
+        assertEquals("113", FrenchFormatters.formatCentimetersForDisplay(1.13))
+
+        assertEquals("2,05", FrenchFormatters.formatMetersForDisplay(2.05))
+        assertEquals("205", FrenchFormatters.formatCentimetersForDisplay(2.05))
+
+        assertEquals("7,78", FrenchFormatters.formatMetersForDisplay(7.78))
+        assertEquals("778", FrenchFormatters.formatCentimetersForDisplay(7.78))
+
+        assertEquals("2,505", FrenchFormatters.formatMetersForDisplay(2.505))
+        assertEquals("250,5", FrenchFormatters.formatCentimetersForDisplay(2.505))
+
+        assertEquals("4", FrenchFormatters.formatMetersForDisplay(4.0))
+        assertEquals("400", FrenchFormatters.formatCentimetersForDisplay(4.0))
+    }
+
+    @Test
+    fun `regression - post-decimal filler article and trailing et longueur clause`() {
+        val result = FrenchDimensionInterpreter.interpret(
+            "largeur un virgule le vingt-trois mètres et longueur sept cent quatre-vingt-neuf cm"
+        )
+        assertTrue(result.understood)
+        assertEquals(1.23, result.largeurMeters!!, 0.001)
+        assertEquals(7.89, result.longueurMeters!!, 0.001)
+        assertTrue(result.confirmationSpeechFr.contains("1 virgule 23 mètre"))
+        assertTrue(result.confirmationSpeechFr.contains("789 centimètres"))
+        assertTrue(result.confirmationSpeechFr.contains("7 virgule 89 mètres"))
+    }
+
+    @Test
+    fun `regression - orphan value before et longueur does not steal next dimension`() {
+        val result = FrenchDimensionInterpreter.interpret("23 mètres et longueur 4 mètres")
+        assertTrue(result.understood)
+        assertEquals(4.0, result.longueurMeters!!, 0.001)
+        assertNull(result.hauteurMeters)
+        assertNull(result.largeurMeters)
     }
 }

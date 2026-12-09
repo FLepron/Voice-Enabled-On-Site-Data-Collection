@@ -1,6 +1,5 @@
 package com.example.domain.nlu
 
-import java.util.Locale
 import kotlin.math.abs
 
 enum class DimensionField(val labelFr: String) {
@@ -37,38 +36,47 @@ data class DimensionParseResult(
 
 object FrenchFormatters {
     fun formatMetersForDisplay(value: Double): String {
-        val rounded = kotlin.math.round(value * 1000.0) / 1000.0
-        val asLong = rounded.toLong()
-        return if (abs(rounded - asLong.toDouble()) < 1e-6) {
-            asLong.toString()
+        val roundedMillis = kotlin.math.round(value * 1000.0).toLong()
+        val sign = if (roundedMillis < 0L) "-" else ""
+        val absMillis = abs(roundedMillis)
+        val whole = absMillis / 1000L
+        val rem = absMillis % 1000L
+        return if (rem == 0L) {
+            "$sign$whole"
         } else {
-            String.format(Locale.FRANCE, "%.2f", rounded)
-                .trimEnd('0')
-                .trimEnd(',')
+            val frac = rem.toString().padStart(3, '0').trimEnd('0')
+            "$sign$whole,$frac"
+        }
+    }
+
+    fun formatCentimetersForDisplay(meters: Double): String {
+        val roundedMillis = kotlin.math.round(meters * 1000.0).toLong()
+        val sign = if (roundedMillis < 0L) "-" else ""
+        val absMillis = abs(roundedMillis)
+        val wholeCm = absMillis / 10L
+        val remMm = absMillis % 10L
+        return if (remMm == 0L) {
+            "$sign$wholeCm"
+        } else {
+            "$sign$wholeCm,$remMm"
         }
     }
 
     fun formatCurrencyForDisplay(value: Double): String {
-        val rounded = kotlin.math.round(value * 100.0) / 100.0
-        val asLong = rounded.toLong()
-        return if (abs(rounded - asLong.toDouble()) < 1e-6) {
-            "$asLong €"
+        val roundedCents = kotlin.math.round(value * 100.0).toLong()
+        val sign = if (roundedCents < 0L) "-" else ""
+        val absCents = abs(roundedCents)
+        val whole = absCents / 100L
+        val cents = absCents % 100L
+        return if (cents == 0L) {
+            "$sign$whole €"
         } else {
-            String.format(Locale.FRANCE, "%.2f €", rounded)
+            "$sign$whole,${cents.toString().padStart(2, '0')} €"
         }
     }
 
     fun formatMetersForSpeech(value: Double): String {
-        val rounded = kotlin.math.round(value * 1000.0) / 1000.0
-        val asLong = rounded.toLong()
-        return if (abs(rounded - asLong.toDouble()) < 1e-6) {
-            asLong.toString()
-        } else {
-            val formatted = String.format(Locale.FRANCE, "%.3f", rounded)
-                .trimEnd('0')
-                .trimEnd(',')
-            formatted.replace(",", " virgule ")
-        }
+        return formatMetersForDisplay(value).replace(",", " virgule ")
     }
 
     fun formatInputText(value: Double): String = formatMetersForDisplay(value)
